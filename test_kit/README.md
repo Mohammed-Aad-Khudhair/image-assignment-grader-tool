@@ -112,7 +112,7 @@ These five cases check **Run Single Eval** on screen. For each: **Reset All**, *
 
 ## How the correct answers were obtained
 
-The answers were **not** produced with ImgGrader. `generator/oracle.py` computes every value from the definitions in the ImgGrader documentation, with independent tools: OpenCV for reading, grey conversion and resizing, colour-science for CIEDE2000, SciPy for connected components, and SSIM written directly from its definition (Wang et al., 2004). Where a value is known by construction (e.g. +2 on every channel gives MSE = 4, a missing file gives `MISSING student`), the oracle is also checked against it: 183 such checks, all passed.
+The answers were **not** produced with ImgGrader. `generator/oracle.py` computes every value from the definitions in the ImgGrader documentation, with independent tools: OpenCV for reading, grey conversion and resizing, colour-science for CIEDE2000, SciPy for connected components, and SSIM written directly from its definition (Wang et al., 2004). Where a value or status is known by construction (e.g. +2 on every channel gives MSE = 4, an unknown metric gives `ERROR`), the oracle is also checked against it: 168 such checks (160 values and 8 statuses), all passed. `make_key.py` reports 183 checks, because it also counts the 15 file-matching statuses of T07 (e.g. `MISSING student`), which the design specifies and the oracle takes over.
 
 To rebuild the course and the answers (Python packages `numpy`, `opencv-python`, `scipy`, `colour-science`):
 

@@ -20,7 +20,7 @@ python analysis/aggregation.py
 python analysis/performance.py
 ```
 
-All scripts except `performance.py` give the same files on every run with the same library versions (with other versions, `realistic_tasks.py` can differ in the last digits of some values, never in the points). `performance.py` measures time and memory, which depend on the computer; it writes one file per operating system.
+All scripts except `performance.py` give the same files on every run on the same computer. On other computers, `realistic_tasks.py` can differ in the last digits of some values (because library versions and processor-specific code paths differ), never in the points. `performance.py` measures time and memory, which depend on the computer; it writes one file per operating system.
 
 ## thresholds.py
 
@@ -67,4 +67,4 @@ Results: median and trim10 hide sparse errors (blur, JPEG) and keep uniform ones
 
 Classes of 30, 100 and 300 students are built by copying the four case-study submissions and graded in Expected Dir mode. Each class size runs in its own process.
 
-Results on the reference computer (Intel Xeon 2.30 GHz, 2 cores, Linux, Python 3.13): ISIC (4 rules, 1022 × 767 px) 0.03 s per student, 9.5 s for 300 students, about 146 MB; HRF H01 (3 rules, 3504 × 2336 px) 0.34 s per student, 103 s for 300 students, about 301 MB. Time grows linearly with the number of students and memory stays constant, because students are graded one after another.
+Results on the reference computer (Intel Xeon 2.10 GHz, 2 cores, Linux, Python 3.13): ISIC (4 rules, 1022 × 767 px) 0.04 s per student, 10.8 s for 300 students, about 146 MB; HRF H01 (3 rules, 3504 × 2336 px) 0.39 s per student, 118 s for 300 students, about 301 MB. Time grows linearly with the number of students and memory stays constant, because students are graded one after another.
