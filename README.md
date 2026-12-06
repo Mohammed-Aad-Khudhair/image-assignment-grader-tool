@@ -1,5 +1,7 @@
 # ImgGrader: Automated Grading for Image Processing Tasks
 
+[![DOI](https://zenodo.org/badge/github/1061250794.svg)](https://doi.org/10.5281/zenodo.24904687)
+
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE.TXT)
 
 
