@@ -19,7 +19,29 @@ ImgGrader is a Python-based GUI application for automated grading of image-proce
 - **JSON-based rule import/export** – Save and reuse grading rules as JSON files; share rubrics across cohorts and semesters or version-control them.
 - **Cross-platform & extensible** – Implemented in Python with PySide6, OpenCV, NumPy, and scikit-image; tested on Windows and Linux (the dependencies are also available for macOS, but it has not been tested there).
 
-## User Guide
+## Code information
+
+| File or folder | Content |
+| --- | --- |
+| `GraderApplicationCode.py` | The whole application: user interface, image measures, scoring, file matching and batch reports (one Python module) |
+| `requirements.txt` | Python packages needed to run the application |
+| `tests/` | Automated tests (pytest) |
+| `test_kit/` | Synthetic class with known correct answers, the scripts that built it and the independent reference implementation (`generator/oracle.py`) |
+| `case_studies/` | The two case studies of the paper: images, masks, submissions, rules, results and `reproduce.py` |
+| `analysis/` | Scripts and results of the sensitivity, resizing, aggregation, course-exercise and runtime analyses |
+| `App-Guide`, `ImgGrader__User_Guide.pdf` | User documentation |
+
+## Requirements
+
+- Python 3.8 or newer
+- Application: PySide6, OpenCV (`opencv-python`), NumPy and scikit-image; versions in `requirements.txt`
+- Tests: additionally `pytest`
+- Analyses and test-kit generator: additionally SciPy, Pillow and `colour-science` (see `analysis/README.md` and `test_kit/README.md`)
+
+## Usage
+
+Start the application with `python GraderApplicationCode.py` (see Installation). In short: define or import the rules, select the folder of reference images and the folder of student submissions, and click **Batch Evaluate** to write a CSV report for the whole class; **Run Single Eval** grades one submission on screen. Ready-made examples are in `case_studies/` and `test_kit/`.
+
 
 - [App-Guide](App-Guide) – detailed reference: every button, metric, tolerance syntax, scoring mode and note keyword
 - [ImgGrader__User_Guide.pdf](ImgGrader__User_Guide.pdf) – illustrated overview with screenshots
@@ -76,9 +98,37 @@ python -m pytest tests
 
 The `test_kit/` folder contains a synthetic class (9 grading tasks, 69 students, 459 results with known correct answers) for checking that ImgGrader grades correctly. See [test_kit/README.md](test_kit/README.md) for how to run it and compare your results.
 
+## Dataset information
+
+No real student work is included; all submissions are synthetic.
+
+| Data | Content | Source and licence |
+| --- | --- | --- |
+| `case_studies/isic/` | Lesion image `ISIC_0000000` with its ground-truth segmentation, and 4 synthetic student masks | ISIC 2017 Challenge, Task 1 training data (Codella et al., 2018); CC0 |
+| `case_studies/hrf/` | Manual vessel segmentations and field-of-view masks of HRF images `01_h`, `12_g`, `07_dr`, and 4 synthetic submissions per image | High-Resolution Fundus (HRF) Image Database (Budai et al., 2013); CC BY 4.0 |
+| `test_kit/` | 9 tasks, 69 synthetic students, 459 results with correct values and scores | Built from scikit-image test images (public domain or CC0); see `test_kit/generator/sources/SOURCES.md` |
+| `*/results/*.csv` | Grading reports and analysis results | Produced by the scripts in this repository |
+
+All CSV files are UTF-8 with a header row; in yes/no columns (`resized`, `correct`), `1` means yes and `0` means no.
+
+## Methodology
+
+- **Verification.** The answers of the test kit were computed by an independent reference implementation (`test_kit/generator/oracle.py`), written from ImgGrader's documentation without importing or copying its code. `test_kit/generator/run_suite.py` runs the kit through the real ImgGrader window and compares 1856 checks with these answers.
+- **Case studies.** The student submissions were made from the ground truths by fixed morphological operations (for example erosion, dilation, opening and shifting), with the scripts in `case_studies/`; `reproduce.py` grades them again.
+- **Analyses.** Each script in `analysis/` changes one setting (tolerances, scoring mode, image size, interpolation, aggregation, rubric calibration) or the class size and grades again with ImgGrader's own code. Details are in `analysis/README.md`.
+
 ## Citation
 
 If you use ImgGrader, please cite it using the metadata in [CITATION.cff](CITATION.cff) (GitHub shows it under "Cite this repository").
+
+If you use the case-study data, please also cite the original datasets:
+
+- Codella, N. C. F., et al. (2018). Skin lesion analysis toward melanoma detection: A challenge at the 2017 International Symposium on Biomedical Imaging (ISBI). *Proc. IEEE ISBI 2018*, 168–172.
+- Budai, A., Bock, R., Maier, A., Hornegger, J., & Michelson, G. (2013). Robust vessel segmentation in fundus images. *International Journal of Biomedical Imaging*, 2013, 154860.
+
+## Contributing
+
+Bug reports and suggestions are welcome as GitHub issues. Pull requests should keep the existing behaviour unless a change is intended, and `python -m pytest tests` should pass.
 
 ## License
 

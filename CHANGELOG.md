@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+Documentation only. The README has new sections on code, requirements, usage, data, methodology and contributing, and `CITATION.cff` now gives the DOI that covers all versions. The program, tests, test kit, case studies and analyses are unchanged, so all results are identical to 1.1.
+
 ## 1.1
 
 ### Fixed – scoring and batch results
